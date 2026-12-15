@@ -1,8 +1,8 @@
 class MarinaTheReviewer < Formula
   desc "Prepare and validate AI code and architecture reviews"
   homepage "https://github.com/maximgorbatyuk/marina-the-reviewer"
-  url "https://github.com/maximgorbatyuk/marina-the-reviewer/releases/download/v0.3.12/marina-the-reviewer_0.3.12_source.tar.gz"
-  sha256 "162fb0ac81c417ee39fdc93579938e83570d8b1d370acee4c4c21d289f3d93c9"
+  url "https://github.com/maximgorbatyuk/marina-the-reviewer/releases/download/v0.3.13/marina-the-reviewer_0.3.13_source.tar.gz"
+  sha256 "7da382011142aed76563c8a1ae4f09bf2c7cd1727ddc958335103287a2637787"
   license "MIT"
 
   depends_on "go" => :build
@@ -10,7 +10,7 @@ class MarinaTheReviewer < Formula
 
   def install
     buildinfo = "github.com/maximgorbatyuk/marina-the-reviewer/internal/buildinfo"
-    ldflags = "-s -w -X #{buildinfo}.Channel=production -X #{buildinfo}.Version=#{version} -X #{buildinfo}.Commit=c4c9044475dee48312892888111948583d0dddf6"
+    ldflags = "-s -w -X #{buildinfo}.Channel=production -X #{buildinfo}.Version=#{version} -X #{buildinfo}.Commit=7ccb2d52d0591529272a6a006c5a9e195d47cb44"
     system "go", "build", *std_go_args(output: bin/"marinadoreview", ldflags: ldflags), "./cmd/marinadoreview"
   end
 
