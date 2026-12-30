@@ -1,8 +1,8 @@
 class MarinaTheReviewer < Formula
   desc "Prepare and validate AI code and architecture reviews"
   homepage "https://github.com/maximgorbatyuk/marina-the-reviewer"
-  url "https://github.com/maximgorbatyuk/marina-the-reviewer/releases/download/v0.4.0/marina-the-reviewer_0.4.0_source.tar.gz"
-  sha256 "bbdaf97ac1626bf93e9d75ced9ce98f84cd3235317b36548095bd9061f0a1aa0"
+  url "https://github.com/maximgorbatyuk/marina-the-reviewer/releases/download/v0.4.1/marina-the-reviewer_0.4.1_source.tar.gz"
+  sha256 "f3550cce2cec394a4b0d5c4c82a4b1e6f5ac0d59f1a76f5e53971314bde971b8"
   license "MIT"
 
   depends_on "go" => :build
@@ -10,7 +10,7 @@ class MarinaTheReviewer < Formula
 
   def install
     buildinfo = "github.com/maximgorbatyuk/marina-the-reviewer/internal/buildinfo"
-    ldflags = "-s -w -X #{buildinfo}.Channel=production -X #{buildinfo}.Version=#{version} -X #{buildinfo}.Commit=2051e9bfbbc461184b916e285b7cec4cd18cc104"
+    ldflags = "-s -w -X #{buildinfo}.Channel=production -X #{buildinfo}.Version=#{version} -X #{buildinfo}.Commit=12839b83820199565e04b19852bb4dc22a5f996a"
     system "go", "build", *std_go_args(output: bin/"marinadoreview", ldflags: ldflags), "./cmd/marinadoreview"
   end
 
@@ -43,8 +43,10 @@ class MarinaTheReviewer < Formula
       model = { checkedBlockIds: ids, findings: [], strengths: [], unconfirmedDependencies: [] }
       (testpath/"repo/model.json").write(JSON.generate(model))
       system bin/"marinadoreview", "validate", "--input", "batch.json", "--model-output", "model.json",
-             "--format", "marina-v3", "--output", "validated.json"
-      assert_equal true, JSON.parse((testpath/"repo/validated.json").read).fetch("isComplete")
+             "--output", "validated.json"
+      validated = JSON.parse((testpath/"repo/validated.json").read)
+      assert_equal "ReviewResult", validated.fetch("kind")
+      assert_equal "complete", validated.fetch("status")
     end
   end
 end
